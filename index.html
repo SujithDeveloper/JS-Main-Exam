@@ -27,7 +27,7 @@
     const countUser = document.getElementById("countUser");
     const randomBtn = document.getElementById("randomBtn");
 
-    randomBtn.addEventListener("submit", async (e) => {
+    randomBtn.addEventListener("click", async (e) => {
         e.preventDefault();
         const count = countUser.value;
         console.log(count);
@@ -37,9 +37,9 @@
         let random = serverResponse.results
         userList.innerHTML = "";
         random.forEach((item) => {
-            userList.innerHTML = `<div class="col-md-4">
-                                    <div class="card">
-                                        <img src="" class="card-img-top" alt="">
+            userList.innerHTML += `<div class="col-md-4 pb-3">
+                                    <div class="card" style="height: 600px;">
+                                        <img src="${item.picture.large}" class="card-img-top" alt="">
                                         <div class="card-body">
                                             <h2 class="card-title">${item.name.title} ${item.name.first} ${item.name.last}</h2>
                                             <h5>Email: ${item.email}</h5>
